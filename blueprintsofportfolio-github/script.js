@@ -240,4 +240,4 @@ if(document.readyState==='complete'){
 
 setTimeout(hideLoader,8000);
 
-})();
+})()
