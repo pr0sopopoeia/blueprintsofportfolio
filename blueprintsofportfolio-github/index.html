@@ -3,13 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>blueprintsofportfolio</title>
+<title>blueprintsofportrait</title>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<!-- Loading screen: the three icons fade in and out one after another -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-icon">
+    <img src="images/loading/loading-1.png" alt="">
+    <img src="images/loading/loading-2.png" alt="">
+    <img src="images/loading/loading-3.png" alt="">
+  </div>
+</div>
 <div class="wrap">
   <header>
-    <h1 id="nm">blueprintsofportfolio</h1>
+    <h1 id="nm">blueprintsofportrait</h1>
     <nav class="links">
       <a id="li" target="_blank" rel="noopener">instagram</a>
       <a id="lm">email</a>
@@ -24,7 +33,26 @@
       <h2 id="flash-heading">flash</h2>
       <div id="grid"></div>
     </section>
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">contact</h2>
+      <ul class="contact">
+        <li id="cmail">mail<br><a id="cmail-link"></a></li>
+        <li id="cig">instagram dm<br><a id="cig-link" target="_blank" rel="noopener"></a></li>
+      </ul>
+    </section>
   </main>
+</div>
+
+<div id="lb" hidden>
+  <div class="m" role="dialog" aria-modal="true" aria-labelledby="lbt">
+    <img id="lbi" alt="">
+    <h3 id="lbt"></h3>
+    <p class="muted" id="lbn"></p>
+    <div class="btns">
+      <button type="button" id="lbr">request</button>
+      <button type="button" class="ghost" id="lbc">close</button>
+    </div>
+  </div>
 </div>
 
 <div id="ov" hidden>
