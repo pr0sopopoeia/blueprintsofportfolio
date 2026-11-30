@@ -21,9 +21,48 @@ jobs:
     environment:
       name: github-pages
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Generate flash list
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          folder = Path("blueprintsofportfolio-github/images")
+          extensions = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+
+          files = sorted(
+              [
+                  p for p in folder.iterdir()
+                  if p.is_file()
+                  and p.name.lower().startswith(("flash_", "flash-"))
+                  and p.suffix.lower() in extensions
+              ],
+              key=lambda p: p.name.lower()
+          )
+
+          items = [
+              {
+                  "title": p.stem.replace("flash_", "").replace("flash-", ""),
+                  "image": "images/" + p.name,
+                  "note": "",
+                  "sold": False
+              }
+              for p in files
+          ]
+
+          output = folder / "flash-list.json"
+          output.write_text(
+              json.dumps(items, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+
+          print(f"Generated {len(items)} flash designs")
+          PY
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
