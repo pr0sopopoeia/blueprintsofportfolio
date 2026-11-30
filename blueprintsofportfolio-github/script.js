@@ -10,16 +10,46 @@ if(S.email){$('lm').href='mailto:'+S.email;}else $('lm').hidden=true;
 var slots=$('slots'),dates=upcoming();
 if(!dates.length)slots.appendChild(el('span','muted','no dates available'));
 dates.forEach(function(s){slots.appendChild(el('span','chip',dateLabel(s)));});
-var grid=$('grid');
-(S.flash||[]).forEach(function(it){
-  var card=el('article','card'+(it.sold?' sold':'')),img=el('img');
-  img.src=it.image;img.alt=it.title;img.loading='lazy';
-  card.appendChild(img);card.appendChild(el('h3',null,it.title));
-  if(it.note)card.appendChild(el('p',null,it.note));
-  if(it.sold)card.appendChild(el('span','sold-tag','sold'));
-  else{img.addEventListener('click',function(){openModal(it)});img.tabIndex=0;img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(it)}});}
-  grid.appendChild(card);
-});
+
+// Read the public images/ folder from this GitHub repository.
+// Existing entries in data.js keep their custom titles and settings.
+function discoverFlash(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var owner=location.hostname.split('.')[0];
+  var repo=parts[0];
+  if(!owner||!repo) return Promise.resolve(S.flash||[]);
+  var endpoint='https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/images?ref=main';
+  return fetch(endpoint,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){
+    if(!r.ok) throw new Error('Could not read images folder');
+    return r.json();
+  }).then(function(files){
+    var supported=/\.(jpe?g|png|webp|gif|svg)$/i;
+    var existing={};
+    (S.flash||[]).forEach(function(item){existing[item.image]=item;});
+    return files.filter(function(file){return file.type==='file'&&supported.test(file.name);})
+      .sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});})
+      .map(function(file){
+        var path=file.path;
+        var saved=existing[path]||existing['/'+path]||null;
+        var title=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();
+        return saved?Object.assign({},saved,{image:path}):{title:title,image:path,note:'',sold:false};
+      });
+  }).catch(function(){return S.flash||[];});
+}
+
+function renderFlash(items){
+  var grid=$('grid');grid.innerHTML='';
+  items.forEach(function(it){
+    var card=el('article','card'+(it.sold?' sold':'')),img=el('img');
+    img.src=it.image;img.alt=it.title;img.loading='lazy';
+    card.appendChild(img);card.appendChild(el('h3',null,it.title));
+    if(it.note)card.appendChild(el('p',null,it.note));
+    if(it.sold)card.appendChild(el('span','sold-tag','sold'));
+    else{img.addEventListener('click',function(){openModal(it)});img.tabIndex=0;img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(it)}});}
+    grid.appendChild(card);
+  });
+}
+
 function requestText(){return [
   'tattoo request','',
   'name: '+$('onm').value,
@@ -45,4 +75,5 @@ $('oig').onclick=function(){
   else done('copy unavailable — please copy the details manually');
   window.open('https://ig.me/m/'+encodeURIComponent(S.instagram),'_blank','noopener');
 };
+discoverFlash().then(renderFlash);
 })();
