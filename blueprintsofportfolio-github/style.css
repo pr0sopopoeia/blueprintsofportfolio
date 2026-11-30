@@ -25,7 +25,7 @@ button{width:auto;min-width:72px;cursor:pointer;margin:8px 4px 0}
 button.ghost{color:var(--muted)}
 button:disabled{opacity:.35;cursor:default}
 label{display:block;margin-top:5px}
-#ov{position:fixed;inset:0;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;z-index:10;padding:18px}
+#ov{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:10;padding:18px}
 #ov[hidden]{display:none}
 #ov .m{background:#fff;width:100%;max-width:420px;max-height:100%;overflow:auto;padding:18px;text-align:center}
 #ov img{width:100%;max-height:190px;object-fit:contain;margin-bottom:12px}
