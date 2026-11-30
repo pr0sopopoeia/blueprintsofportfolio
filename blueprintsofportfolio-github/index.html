@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>blueprintsofportfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="nm">blueprintsofportfolio</h1>
+    <nav class="links">
+      <a id="li" target="_blank" rel="noopener">instagram</a>
+      <a id="lm">email</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="dates-heading">
+      <h2 id="dates-heading">open dates</h2>
+      <div id="slots"></div>
+    </section>
+    <section aria-labelledby="flash-heading">
+      <h2 id="flash-heading">flash</h2>
+      <div id="grid"></div>
+    </section>
+  </main>
+</div>
+
+<div id="ov" hidden>
+  <div class="m" role="dialog" aria-modal="true" aria-labelledby="ot">
+    <img id="oi" alt="">
+    <h3 id="ot"></h3>
+    <form id="request-form">
+      <label for="onm">name</label>
+      <input id="onm" name="name" autocomplete="name">
+      <label for="oig-id">instagram id</label>
+      <input id="oig-id" name="instagram" autocomplete="off">
+      <label for="oemail">email</label>
+      <input id="oemail" name="email" type="email" autocomplete="email">
+      <label for="oflash">flash name</label>
+      <input id="oflash" name="flash">
+      <label for="opl">size &amp; placement</label>
+      <textarea id="opl" name="placement" rows="2"></textarea>
+      <label for="osel">date</label>
+      <select id="osel" name="date"></select>
+      <div class="btns">
+        <button type="button" id="omail">email</button>
+        <button type="button" id="oig">instagram</button>
+        <button type="button" class="ghost" id="ocl">close</button>
+      </div>
+      <p class="status" id="ost" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
